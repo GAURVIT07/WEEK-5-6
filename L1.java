@@ -1,24 +1,44 @@
 // //Q1
 // import java.util.Scanner;
 
-// public class StudentVoting {
+// public class EmployeeBonus {
 //     public static void main(String[] args) {
 //         Scanner sc = new Scanner(System.in);
-//         int[] ages = new int[10];
+//         double[] salaries = new double[10];
+//         double[] yearsOfService = new double[10];
+//         double[] bonusAmounts = new double[10];
+//         double[] newSalaries = new double[10];
+
+//         double totalOldSalary = 0, totalNewSalary = 0, totalBonus = 0;
 
 //         for (int i = 0; i < 10; i++) {
-//             ages[i] = sc.nextInt();
+//             System.out.print("Enter salary and years of service for employee " + (i + 1) + ": ");
+//             double s = sc.nextDouble();
+//             double y = sc.nextDouble();
+
+//             if (s <= 0 || y < 0) {
+//                 System.out.println("Invalid input. Please enter again.");
+//                 i--;
+//                 continue;
+//             }
+//             salaries[i] = s;
+//             yearsOfService[i] = y;
 //         }
 
-//         for (int i = 0; i < ages.length; i++) {
-//             if (ages[i] < 0) {
-//                 System.out.println("Invalid age");
-//             } else if (ages[i] >= 18) {
-//                 System.out.println("The student with the age " + ages[i] + " can vote.");
-//             } else {
-//                 System.out.println("The student with the age " + ages[i] + " cannot vote.");
-//             }
+//         for (int i = 0; i < 10; i++) {
+//             double bonusPercent = (yearsOfService[i] > 5) ? 0.05 : 0.02;
+//             bonusAmounts[i] = salaries[i] * bonusPercent;
+//             newSalaries[i] = salaries[i] + bonusAmounts[i];
+
+//             totalOldSalary += salaries[i];
+//             totalBonus += bonusAmounts[i];
+//             totalNewSalary += newSalaries[i];
 //         }
+
+//         System.out.println("Total Old Salary: " + totalOldSalary);
+//         System.out.println("Total Bonus Payout: " + totalBonus);
+//         System.out.println("Total New Salary: " + totalNewSalary);
+        
 //         sc.close();
 //     }
 // }
@@ -30,88 +50,34 @@
 // //Q2
 // import java.util.Scanner;
 
-// public class ArraySumLimit {
+// public class FriendStats {
 //     public static void main(String[] args) {
 //         Scanner sc = new Scanner(System.in);
-//         double[] numbers = new double[10];
-//         double total = 0.0;
-//         int index = 0;
+//         String[] names = {"Amar", "Akbar", "Anthony"};
+//         int[] ages = new int[3];
+//         double[] heights = new double[3];
 
-//         while (true) {
-//             if (index == 10) break;
-//             double input = sc.nextDouble();
-//             if (input <= 0) break;
-
-//             numbers[index] = input;
-//             index++;
-//         }
-
-//         for (int i = 0; i < index; i++) {
-//             total += numbers[i];
-//         }
-
-//         System.out.println("Total value: " + total);
-//         sc.close();
-//     }
-// }
-
-
-
-
-// //Q3
-// import java.util.Scanner;
-
-// public class MeanHeight {
-//     public static void main(String[] args) {
-//         Scanner sc = new Scanner(System.in);
-//         double[] heights = new double[11];
-//         double sum = 0;
-
-//         for (int i = 0; i < 11; i++) {
+//         for (int i = 0; i < 3; i++) {
+//             System.out.print("Enter age and height for " + names[i] + ": ");
+//             ages[i] = sc.nextInt();
 //             heights[i] = sc.nextDouble();
-//             sum += heights[i];
 //         }
 
-//         double mean = sum / 11;
-//         System.out.println("The mean height of the football team is " + mean);
-//         sc.close();
-//     }
-// }
+//         int minAgeIndex = 0;
+//         int maxHeightIndex = 0;
 
-
-
-
-
-
-// //Q4
-// import java.util.Scanner;
-
-// public class MatrixFlatten {
-//     public static void main(String[] args) {
-//         Scanner sc = new Scanner(System.in);
-//         int rows = sc.nextInt();
-//         int cols = sc.nextInt();
-
-//         int[][] matrix = new int[rows][cols];
-//         for (int i = 0; i < rows; i++) {
-//             for (int j = 0; j < cols; j++) {
-//                 matrix[i][j] = sc.nextInt();
+//         for (int i = 1; i < 3; i++) {
+//             if (ages[i] < ages[minAgeIndex]) {
+//                 minAgeIndex = i;
+//             }
+//             if (heights[i] > heights[maxHeightIndex]) {
+//                 maxHeightIndex = i;
 //             }
 //         }
 
-//         int[] flatArray = new int[rows * cols];
-//         int index = 0;
+//         System.out.println("The youngest friend is " + names[minAgeIndex]);
+//         System.out.println("The tallest friend is " + names[maxHeightIndex]);
 
-//         for (int i = 0; i < rows; i++) {
-//             for (int j = 0; j < cols; j++) {
-//                 flatArray[index] = matrix[i][j];
-//                 index++;
-//             }
-//         }
-
-//         for (int val : flatArray) {
-//             System.out.print(val + " ");
-//         }
 //         sc.close();
 //     }
 // }
